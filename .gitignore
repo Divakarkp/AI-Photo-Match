@@ -1,0 +1,19 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ML / CV
+*.h5
+*.pt
+*.pth
+
+# Logs & dumps
+*.log
+*.hprof
+
+# OS
+Thumbs.db
+.DS_Store

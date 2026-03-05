@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+facenet-pytorch
+torch
+pillow
+numpy
+faiss-cpu
+opencv-python
+python-multipart
+jinja2

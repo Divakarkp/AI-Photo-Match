@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Divakar and Mamatha Wedding Album</title>
+    <style>
+      :root {
+        --bg: #fdecef;
+        --panel: #ffffff;
+        --text: #3f1d38;
+        --muted: #9f7a7f;
+        --accent: #e11d48;
+        --danger: #b91c1c;
+        --border: rgba(248, 187, 208, 0.9);
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg) url("/wedding-bg") center top / cover no-repeat fixed;
+        color: var(--text);
+      }
+
+      .shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 0;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 16px;
+        box-sizing: border-box;
+      }
+
+      .hero-banner {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto 14px;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(190, 24, 93, 0.25);
+        border: 1px solid rgba(248, 187, 208, 0.9);
+      }
+
+      .hero-banner img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      .panel {
+        background:
+          radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.85), transparent),
+          radial-gradient(circle at 90% 0%, rgba(254, 242, 242, 0.9), transparent),
+          var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 22px 26px 20px;
+        box-shadow:
+          0 22px 45px rgba(190, 24, 93, 0.16),
+          0 0 0 1px rgba(249, 250, 251, 0.9);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      input[type="file"] {
+        color: var(--muted);
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid transparent;
+        background: linear-gradient(135deg, #f97373, #fb7185);
+        color: #ffffff;
+        padding: 9px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: 0.03em;
+        transition: transform 0.04s ease, background 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 10px 25px rgba(248, 113, 113, 0.35);
+      }
+      .btn:hover {
+        background: linear-gradient(135deg, #fb7185, #f97373);
+        box-shadow: 0 14px 32px rgba(248, 113, 113, 0.45);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.secondary {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .status {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .page-title {
+        text-align: center;
+        font-family: "Ubuntu", system-ui, sans-serif;
+        font-size: 32px;
+        font-weight: 500;
+        color: #000000;
+        letter-spacing: 0.06em;
+        margin: 0 0 16px;
+      }
+
+      .upload-card {
+        border-radius: 18px;
+        border: 2px dashed rgba(248, 187, 208, 0.9);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 16px 16px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 0 auto;
+        min-width: 220px;
+        max-width: 260px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .preview-label {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .preview-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 12px;
+        display: none;
+        border: 1px solid rgba(248, 187, 208, 0.9);
+      }
+
+      .upload-label {
+        margin: 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .file-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #fb7185, #f97373);
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 10px 22px rgba(248, 113, 113, 0.35);
+        width: 100%;
+        max-width: 220px;
+        box-sizing: border-box;
+      }
+
+      .file-button:hover {
+        background: linear-gradient(135deg, #f97373, #fb7185);
+      }
+
+      .file-input-hidden {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .gallery {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      @media (max-width: 1000px) {
+        .gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 740px) {
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .card {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(251, 191, 183, 0.7);
+        background: #ffffff;
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+      .box {
+        position: absolute;
+        border: 2px solid rgba(248, 113, 113, 0.95);
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.35);
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .download-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(248, 113, 113, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        text-decoration: none;
+        color: #be123c;
+        font-size: 16px;
+      }
+      .download-icon:hover {
+        background: #fef2f2;
+      }
+
+      .results-title {
+        margin: 26px 4px 6px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      @media (max-width: 768px) {
+        body {
+          background-position: center top;
+          background-size: cover;
+          background-attachment: scroll;
+        }
+
+        .shell {
+          padding: 12px 0 18px;
+          justify-content: flex-start;
+        }
+
+        .container {
+          padding: 0 12px;
+        }
+
+        .page-title {
+          font-size: 28px;
+          margin-bottom: 12px;
+        }
+
+        .hero-banner {
+          margin-bottom: 10px;
+          border-radius: 16px;
+        }
+
+        .panel {
+          border-radius: 18px;
+          padding: 14px 12px;
+        }
+
+        .controls {
+          gap: 10px;
+        }
+
+        .upload-card {
+          max-width: 360px;
+          padding: 14px 12px;
+        }
+
+        #searchBtn {
+          width: 100%;
+          max-width: 360px;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="container">
+        <h1 class="page-title">Divakar and Mamatha Wedding Album ❤️</h1>
+        <div class="hero-banner">
+          <img src="/static/banner.jpg" alt="Bride and groom wedding banner" />
+        </div>
+
+        <div class="panel">
+          <div class="controls">
+            <div class="upload-card">
+              <p class="upload-label">Upload a Photo</p>
+              <label class="file-button">
+                <span>Choose / Capture</span>
+                <input
+                  id="faceFile"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  class="file-input-hidden"
+                />
+              </label>
+              <p class="preview-label">Selected Photo</p>
+              <img id="previewImage" class="preview-image" alt="Selected preview" />
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; margin-top: 14px">
+            <button id="searchBtn" class="btn">Search</button>
+            <div class="status" id="searchStatus"></div>
+          </div>
+        </div>
+
+        <h2 class="results-title">Matching Photos</h2>
+        <div class="gallery" id="gallery"></div>
+
+        <h2 style="margin-top: 28px; text-align: center; font-size: 20px; color: #000000; font-weight: 600;">
+          Thank you for visiting Divakar and Mamatha Wedding ❤️
+        </h2>
+      </div>
+    </div>
+
+    <script>
+      const faceFile = document.getElementById("faceFile");
+      const searchBtn = document.getElementById("searchBtn");
+      const searchStatus = document.getElementById("searchStatus");
+      const gallery = document.getElementById("gallery");
+      const previewImage = document.getElementById("previewImage");
+
+      function setStatus(el, msg, isError = false) {
+        el.innerHTML = isError ? `<span class="error">${msg}</span>` : msg;
+      }
+
+      function clearGallery() {
+        gallery.innerHTML = "";
+      }
+
+      function addResultCard(res) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = res.image_url;
+        img.loading = "lazy";
+        img.alt = res.image_rel_path;
+
+        const box = document.createElement("div");
+        box.className = "box";
+
+        const download = document.createElement("a");
+        download.href = res.image_url;
+        download.download = "";
+        download.className = "download-icon";
+        download.title = "Download image";
+        download.innerText = "↓";
+
+        img.addEventListener("load", () => {
+          // Map original bbox coords -> displayed coords
+          const natW = img.naturalWidth || res.image_width;
+          const natH = img.naturalHeight || res.image_height;
+          const dispW = img.clientWidth;
+          const dispH = img.clientHeight;
+
+          const sx = dispW / natW;
+          const sy = dispH / natH;
+
+          const [x1, y1, x2, y2] = res.face_box_xyxy;
+          const left = x1 * sx;
+          const top = y1 * sy;
+          const width = Math.max(1, (x2 - x1) * sx);
+          const height = Math.max(1, (y2 - y1) * sy);
+
+          box.style.left = `${left}px`;
+          box.style.top = `${top}px`;
+          box.style.width = `${width}px`;
+          box.style.height = `${height}px`;
+        });
+
+        card.appendChild(img);
+        card.appendChild(box);
+        card.appendChild(download);
+        gallery.appendChild(card);
+      }
+
+      faceFile.addEventListener("change", () => {
+        const file = faceFile.files && faceFile.files[0];
+        if (!file) {
+          previewImage.style.display = "none";
+          previewImage.src = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = e => {
+          previewImage.src = e.target.result;
+          previewImage.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      searchBtn.addEventListener("click", async () => {
+        const f = faceFile.files && faceFile.files[0];
+        if (!f) {
+          setStatus(searchStatus, "Please choose a face image to upload.", true);
+          return;
+        }
+
+        setStatus(searchStatus, "Searching…");
+        clearGallery();
+
+        try {
+          const fd = new FormData();
+          fd.append("file", f);
+
+          // Use backend defaults for threshold and top_k (kept server-side).
+          const url = `/upload-face`;
+          const resp = await fetch(url, { method: "POST", body: fd });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.detail || "Search failed");
+          }
+
+          const results = data.results || [];
+          const seen = new Set();
+          for (const r of results) {
+            const key = r.image_url || r.image_rel_path;
+            if (!key || seen.has(key)) continue;
+            seen.add(key);
+            addResultCard(r);
+          }
+          setStatus(searchStatus, `<strong>Done.</strong> Found ${seen.size} matching images.`);
+        } catch (e) {
+          setStatus(searchStatus, `Search error: ${e.message}`, true);
+        }
+      });
+    </script>
+  </body>
+</html>
+
